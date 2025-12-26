@@ -1,0 +1,33 @@
+import { Card, CardContent } from "@/components/ui/card"; import { Button } from "@/components/ui/button"; import { motion } from "framer-motion";
+
+export default function WestsideShopping() { const products = [ { name: "Men's Casual Shirt", price: "₹1,499" }, { name: "Women's Summer Dress", price: "₹2,299" }, { name: "Kids Wear Set", price: "₹999" }, { name: "Home Decor Cushion", price: "₹799" }, ];
+
+return ( <div className="min-h-screen bg-gray-50 p-6"> <motion.header initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-10" > <h1 className="text-4xl font-bold tracking-wide">WESTSIDE</h1> <p className="text-gray-600 mt-2">Fashion • Home • Lifestyle</p> </motion.header>
+
+<div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+    {products.map((product, index) => (
+      <motion.div
+        key={index}
+        whileHover={{ scale: 1.05 }}
+        transition={{ type: "spring", stiffness: 300 }}
+      >
+        <Card className="rounded-2xl shadow-md">
+          <CardContent className="p-4 text-center">
+            <div className="h-40 bg-gray-200 rounded-xl mb-4 flex items-center justify-center">
+              <span className="text-gray-500">Product Image</span>
+            </div>
+            <h2 className="font-semibold text-lg">{product.name}</h2>
+            <p className="text-gray-700 mt-1">{product.price}</p>
+            <Button className="mt-4 w-full">Add to Cart</Button>
+          </CardContent>
+        </Card>
+      </motion.div>
+    ))}
+  </div>
+
+  <footer className="text-center text-sm text-gray-500 mt-12">
+    © 2025 Westside Shopping (Demo Website)
+  </footer>
+</div>
+
+); }
